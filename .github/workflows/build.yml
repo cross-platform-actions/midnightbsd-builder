@@ -20,7 +20,8 @@ jobs:
     strategy:
         matrix:
           version:
-            - '4.0.4'
+            - '4.0.9'
+            - '4.1.0'
 
           architecture:
             - name: x86-64

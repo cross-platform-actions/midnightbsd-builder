@@ -20,7 +20,8 @@ The following architectures and versions are supported:
 
 | Version | x86-64 |
 |---------|--------|
-| 4.0.4   | ✓      |
+| 4.1.0   | ✓      |
+| 4.0.9   | ✓      |
 
 ## Building Locally
 
@@ -45,7 +46,7 @@ The following architectures and versions are supported:
     architectures available in the above table.
 
 The above command will build the VM image and the resulting disk image will be
-at the path: `output/midnightbsd-4.0.4-x86-64.qcow2`.
+at the path: `output/midnightbsd-<version>-<architecture>.qcow2`.
 
 ## Additional Information
 

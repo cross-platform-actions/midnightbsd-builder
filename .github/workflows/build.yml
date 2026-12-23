@@ -71,35 +71,38 @@ jobs:
       - name: Create File
         run: echo 'host to guest' > host_to_guest.txt
 
-      - name: Test Image
+      - name: Start VM
         uses: cross-platform-actions/action@master
         with:
           operating_system: midnightbsd
           architecture: ${{ matrix.architecture.name }}
           version: '${{ matrix.version }}'
           image_url: http://localhost:8080/midnightbsd-${{ matrix.version }}-${{ matrix.architecture.name }}.qcow2
-          shutdown_vm: false
           shell: bash
-          run: |
-            set -x
-            printf 'uname -a: '; uname -a
-            printf 'uname -s: '; uname -s
-            printf 'uname -r: '; uname -r
-            printf 'uname -v: '; uname -v
-            printf 'uname -m: '; uname -m
-            printf 'uname -p: '; uname -p
-            printf 'pwd: '; pwd
-            printf 'echo $SHELL: '; echo $SHELL
-            printf 'whoami: '; whoami
-            printf 'hostname: '; hostname
-            echo 'ls -lah:'; ls -lah
-            echo 'env | sort:'; env | sort
-            [ "`uname -s`" = 'MidnightBSD' ]
-            [ "`uname -m`" = '${{ matrix.architecture.uname || matrix.architecture.name }}' ] || [ "`uname -p`" = '${{ matrix.architecture.uname || matrix.architecture.name }}' ]
-            [ "`pwd`" = '/home/runner/work/midnightbsd-builder/midnightbsd-builder' ] || [ "`pwd`" = '/usr/home/runner/work/midnightbsd-builder/midnightbsd-builder' ]
-            [ "`hostname`" = 'runnervmg1sw1.local' ]
-            cat host_to_guest.txt | grep -q 'host to guest'
-            echo 'guest to host' > guest_to_host.txt
+
+      - name: Test Image
+        shell: cpa.sh {0}
+        run: |
+          set -x
+          printf 'uname -a: '; uname -a
+          printf 'uname -s: '; uname -s
+          printf 'uname -r: '; uname -r
+          printf 'uname -v: '; uname -v
+          printf 'uname -m: '; uname -m
+          printf 'uname -p: '; uname -p
+          printf 'pwd: '; pwd
+          printf 'echo $SHELL: '; echo $SHELL
+          printf 'whoami: '; whoami
+          printf 'hostname: '; hostname
+          echo 'ls -lah:'; ls -lah
+          echo 'env | sort:'; env | sort
+          [ "`uname -s`" = 'MidnightBSD' ]
+          [ "`uname -r`" = '${{ matrix.version }}' ]
+          [ "`uname -m`" = '${{ matrix.architecture.uname || matrix.architecture.name }}' ] || [ "`uname -p`" = '${{ matrix.architecture.uname || matrix.architecture.name }}' ]
+          [ "`pwd`" = '/home/runner/work/midnightbsd-builder/midnightbsd-builder' ] || [ "`pwd`" = '/usr/home/runner/work/midnightbsd-builder/midnightbsd-builder' ]
+          [ "`hostname`" = 'runnervmg1sw1.local' ]
+          cat host_to_guest.txt | grep -q 'host to guest'
+          echo 'guest to host' > guest_to_host.txt
 
       - name: Verify File Synchronization
         run: cat guest_to_host.txt | grep -q 'guest to host'

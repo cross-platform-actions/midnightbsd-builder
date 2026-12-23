@@ -44,7 +44,8 @@ jobs:
           rsync \
           curl \
           python3 \
-          qemu-system-${{ matrix.architecture.qemu }}
+          qemu-system-${{ matrix.architecture.qemu }} \
+          zstd
 
       - name: Print QEMU version
         run: '"qemu-system-${{ matrix.architecture.qemu_executable || matrix.architecture.qemu }}" --version'
@@ -77,7 +78,7 @@ jobs:
           operating_system: midnightbsd
           architecture: ${{ matrix.architecture.name }}
           version: '${{ matrix.version }}'
-          image_url: http://localhost:8080/midnightbsd-${{ matrix.version }}-${{ matrix.architecture.name }}.qcow2
+          image_url: http://localhost:8080/midnightbsd-${{ matrix.version }}-${{ matrix.architecture.name }}.tar.zst
           shell: bash
 
       - name: Test Image

@@ -3,7 +3,7 @@
 ## Project Overview
 
 This is a **Packer-based VM image builder for MidnightBSD**. It produces
-qcow2 disk images used by the
+raw disk images, distributed as `.tar.zst` bundles, used by the
 [cross-platform-actions/action](https://github.com/cross-platform-actions/action)
 GitHub Action. The build boots the MidnightBSD installer ISO via QEMU, runs an
 automated installation via `bsdinstall` with a fetched `installerconfig`, then
@@ -18,6 +18,8 @@ provisions the VM over SSH.
 
 - [HashiCorp Packer](https://www.packer.io/) >= 1.15.1 (CI uses 1.15.1)
 - [QEMU](https://www.qemu.org/)
+- [zstd](https://github.com/facebook/zstd)
+- GNU tar (on macOS: `brew install gnu-tar`)
 
 ### Build an Image
 
@@ -32,7 +34,9 @@ provisions the VM over SSH.
 ```
 
 The script runs `packer init .` then `packer build` with layered variable files.
-Output goes to `output/midnightbsd-<version>-<architecture>.qcow2`.
+Packer produces a raw disk, which its `shell-local` post-processor packs with
+`bundle.sh` to `output/midnightbsd-<version>-<architecture>.tar.zst`: a zstd
+compressed tar holding the raw `disk.img`.
 
 ### Run a Built Image Locally
 
@@ -64,7 +68,7 @@ packer fmt var_files/
 
 There is **no unit test framework**. Testing is done entirely via CI:
 
-1. The built qcow2 image is served over HTTP
+1. The built `.tar.zst` image is served over HTTP
 2. `cross-platform-actions/action@master` boots the VM
 3. Shell assertions verify: `uname` output, hostname, working directory, file sync
 
@@ -84,6 +88,7 @@ manually test the image with `run.sh`, or push to a branch to trigger CI.
 midnightbsd-builder/
 ├── main.pkr.hcl                # Main Packer template (variables, source, build)
 ├── build.sh                    # Build entry point
+├── bundle.sh                   # Packs the raw disk as a .tar.zst
 ├── run.sh                      # Manual VM runner (for local testing)
 ├── resources/
 │   ├── installerconfig         # bsdinstall configuration (partitioning, install, config)

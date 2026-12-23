@@ -29,6 +29,9 @@ The following architectures and versions are supported:
 
 * [Packer](https://www.packer.io) 1.15.1 or later
 * [QEMU](https://qemu.org)
+* [zstd](https://github.com/facebook/zstd), to compress the resulting image
+* GNU tar, for its `--sparse` option. On macOS it's available as `gtar` from
+    Homebrew (`brew install gnu-tar`)
 
 ### Building
 
@@ -46,9 +49,21 @@ The following architectures and versions are supported:
     architectures available in the above table.
 
 The above command will build the VM image and the resulting disk image will be
-at the path: `output/midnightbsd-4.0.4-x86-64.qcow2`.
+at the path: `output/midnightbsd-4.0.4-x86-64.tar.zst`.
 
 ## Additional Information
 
-The qcow2 format is chosen because unused space doesn't take up any space on
-disk, it's compressible and easily converts the raw format.
+The image is distributed as a zstd compressed tar,
+`midnightbsd-<version>-<architecture>.tar.zst`, holding `disk.img`, the raw
+disk. qcow2 is not used: its own compression has to keep the image writable, so
+it compresses worse than a solid stream.
+
+Blocks the installation doesn't use are holes in the raw disk, which the tar
+records instead of storing zeroes. Neither end has to read or write the full
+256 GB. The compression window is kept at zstd's default decompression limit, so
+no extra options are needed to unpack the image. Use GNU tar (`gtar` on macOS), as
+macOS's own tar writes out the holes:
+
+```
+curl -sL <url>/midnightbsd-<version>-<architecture>.tar.zst | zstd -dc | tar -x
+```

@@ -77,7 +77,7 @@ variable "display" {
 
 locals {
   image   = "MidnightBSD-${var.os_version}--${var.architecture.image}-disc1.iso"
-  vm_name = "midnightbsd-${var.os_version}-${var.architecture.name}.qcow2"
+  vm_name = "midnightbsd-${var.os_version}-${var.architecture.name}.img"
 }
 
 source "qemu" "qemu" {
@@ -86,12 +86,11 @@ source "qemu" "qemu" {
   memory       = var.memory
   net_device   = "virtio-net"
 
-  disk_compression   = true
   disk_detect_zeroes = "unmap"
   disk_discard       = "unmap"
   disk_interface     = "virtio"
   disk_size          = var.disk_size
-  format             = "qcow2"
+  format             = "raw"
 
   headless            = var.headless
   use_default_display = var.use_default_display
@@ -166,5 +165,9 @@ build {
   provisioner "shell" {
     script          = "resources/cleanup.sh"
     execute_command = "chmod +x {{ .Path }}; env {{ .Vars }} {{ .Path }}"
+  }
+
+  post-processor "shell-local" {
+    inline = ["./bundle.sh output/${local.vm_name}"]
   }
 }

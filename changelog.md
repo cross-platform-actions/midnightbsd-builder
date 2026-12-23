@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Increase the disk to 256 GB, more than a runner has free, so a job runs out
     of space on the runner, where the action detects it, before it does in the
     VM
+- Distribute the image as `midnightbsd-<version>-<architecture>.tar.zst`, a zstd
+    compressed tar holding a raw `disk.img`, instead of as qcow2. It's a smaller
+    download
 
 ## [0.0.1] - 2026-04-17
 ### Added

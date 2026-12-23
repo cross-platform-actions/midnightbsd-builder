@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Add support for MidnightBSD 4.1.1 x86-64
 
+### Changed
+- Increase the disk to 256 GB, more than a runner has free, so a job runs out
+    of space on the runner, where the action detects it, before it does in the
+    VM
+
 ## [0.0.1] - 2026-04-17
 ### Added
 - Initial release with MidnightBSD 4.0.4 x86-64 support

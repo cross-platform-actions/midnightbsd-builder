@@ -88,7 +88,7 @@ midnightbsd-builder/
 ├── resources/
 │   ├── installerconfig         # bsdinstall configuration (partitioning, install, config)
 │   ├── provision.sh            # Main provisioner (packages, sudo, boot config)
-│   ├── cleanup.sh              # Disk minimization
+│   ├── cleanup.sh              # Swap minimization
 │   └── custom.sh               # Empty placeholder for custom provisioning
 ├── var_files/
 │   ├── x86-64.pkrvars.hcl     # x86-64 architecture config
@@ -166,7 +166,9 @@ preconfigured `installerconfig` file (similar to the FreeBSD builder):
    creates secondary user, configures sudo, sets boot timeout, configures boot
    scripts for authorized_keys, sets hostname, disables sendmail
 2. `custom.sh` — empty placeholder for downstream customization
-3. `cleanup.sh` — fills disks with zeros for better compression
+3. `cleanup.sh` — zeroes the swap partition for better compression. Blocks freed
+   on the root file system are discarded through TRIM, which `installerconfig`
+   enables
 
 ### Package Management
 

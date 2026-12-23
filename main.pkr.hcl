@@ -37,7 +37,7 @@ variable "cpus" {
 }
 
 variable "disk_size" {
-  default     = "12G"
+  default     = "256G"
   type        = string
   description = "The size in bytes of the hard disk of the VM"
 }
@@ -86,10 +86,12 @@ source "qemu" "qemu" {
   memory       = var.memory
   net_device   = "virtio-net"
 
-  disk_compression = true
-  disk_interface   = "virtio"
-  disk_size        = var.disk_size
-  format           = "qcow2"
+  disk_compression   = true
+  disk_detect_zeroes = "unmap"
+  disk_discard       = "unmap"
+  disk_interface     = "virtio"
+  disk_size          = var.disk_size
+  format             = "qcow2"
 
   headless            = var.headless
   use_default_display = var.use_default_display

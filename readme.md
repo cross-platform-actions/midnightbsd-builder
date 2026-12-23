@@ -20,6 +20,7 @@ The following architectures and versions are supported:
 
 | Version | x86-64 |
 |---------|--------|
+| 4.1.1   | ✓      |
 | 4.0.4   | ✓      |
 
 ## Building Locally

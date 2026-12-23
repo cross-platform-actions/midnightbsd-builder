@@ -75,7 +75,7 @@ manually test the image with `run.sh`, or push to a branch to trigger CI.
 
 - **Triggers:** push to any branch, tags `v*`, PRs to `master`
 - **Runner:** `ubuntu-latest`
-- **Matrix:** versions (4.0.4) x architectures (x86-64)
+- **Matrix:** versions (4.1.1, 4.0.4) x architectures (x86-64)
 - **Release:** on `v*` tags, creates a draft GitHub release with built images
 
 ## Project Structure

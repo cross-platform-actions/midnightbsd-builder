@@ -116,10 +116,15 @@ jobs:
           github_ref_name: ${{ github.ref_name }}
         run: |
           version="${github_ref_name#v}"
-          sed -n "/^## \[${version}\]/,/^## \[/{/^## \[${version}\]/d;/^## \[/d;p;}" changelog.md \
-            | gh release create \
-              "$github_ref_name" \
-              --title "MidnightBSD ${version}" \
-              --draft \
-              --notes-file - \
-              output/*
+
+          if gh release view "$github_ref_name" > /dev/null 2>&1; then
+            gh release upload "$github_ref_name" output/* --clobber
+          else
+            sed -n "/^## \[${version}\]/,/^## \[/{/^## \[${version}\]/d;/^## \[/d;p;}" changelog.md \
+              | gh release create \
+                "$github_ref_name" \
+                --title "MidnightBSD ${version}" \
+                --draft \
+                --notes-file - \
+                output/*
+          fi

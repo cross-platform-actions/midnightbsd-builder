@@ -72,7 +72,7 @@ jobs:
         run: echo 'host to guest' > host_to_guest.txt
 
       - name: Test Image
-        uses: cross-platform-actions/action@midnightbsd
+        uses: cross-platform-actions/action@master
         with:
           operating_system: midnightbsd
           architecture: ${{ matrix.architecture.name }}

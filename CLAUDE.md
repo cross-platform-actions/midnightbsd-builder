@@ -65,7 +65,7 @@ packer fmt var_files/
 There is **no unit test framework**. Testing is done entirely via CI:
 
 1. The built qcow2 image is served over HTTP
-2. `cross-platform-actions/action@midnight-bsd` boots the VM
+2. `cross-platform-actions/action@master` boots the VM
 3. Shell assertions verify: `uname` output, hostname, working directory, file sync
 
 There is no way to run a single test locally. To verify changes, either build and
